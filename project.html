@@ -1,0 +1,1447 @@
+<!doctype html>
+<html lang="ru">
+ <head>
+  <meta charset="UTF-8">
+  <title>YaşılAddım — платформа экологических действий Азербайджана</title><!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script><!-- Canva SDKs -->
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    * , *::before, *::after {
+      box-sizing: inherit;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    .app-wrapper {
+      width: 100%;
+      min-height: 100%;
+    }
+
+    .glass-card {
+      backdrop-filter: blur(12px);
+      background-color: rgba(255, 255, 255, 0.9);
+    }
+
+    .eco-scrollbar::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .eco-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .eco-scrollbar::-webkit-scrollbar-thumb {
+      border-radius: 9999px;
+    }
+
+    .focus-ring {
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+    }
+    .focus-ring:focus-visible {
+      outline-color: #22c55e;
+    }
+
+    @keyframes coinPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    .coin-pulse {
+      animation: coinPulse 0.5s ease-in-out;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="app-wrapper">
+  <div id="root" class="w-full min-h-full flex items-stretch justify-center bg-gradient-to-br from-[#0f766e] via-[#14b8a6] to-[#22c55e] px-4 py-6">
+   <div class="w-full max-w-6xl glass-card rounded-3xl shadow-2xl p-6 md:p-8 lg:p-10 flex flex-col gap-6"><!-- HEADER -->
+    <header class="w-full flex flex-col gap-4"><!-- Верхняя строка: логотип + текст -->
+     <div class="flex items-center gap-3">
+      <div class="w-12 h-12 rounded-2xl bg-[#22c55e] flex items-center justify-center shadow-md flex-shrink-0">
+       <svg viewbox="0 0 64 64" aria-hidden="true" class="w-8 h-8"><defs>
+         <lineargradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#bbf7d0" />
+          <stop offset="100%" stop-color="#16a34a" />
+         </lineargradient>
+        </defs> <path d="M12 48C12 26 28 12 52 12C52 36 38 52 16 52C14 52 12 50 12 48Z" fill="url(#leafGrad)" /> <path d="M22 46C30 38 38 30 46 24" stroke="#064e3b" stroke-width="2.5" stroke-linecap="round" />
+       </svg>
+      </div>
+      <div class="flex-1">
+       <h1 class="text-xl md:text-2xl lg:text-3xl font-semibold text-[#064e3b] leading-tight" data-translate="hero_title">YaşılAddım — каждый шаг за зелёный Азербайджан</h1>
+       <p class="text-sm md:text-base text-[#0f766e] mt-1" data-translate="hero_subtitle">Единая цифровая платформа, которая превращает экологию в понятные шаги для школьников и жителей</p>
+      </div>
+     </div><!-- Нижняя строка: баланс монет + языки + кнопка -->
+     <div class="flex flex-wrap items-center gap-3"><!-- Баланс монет -->
+      <div class="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#fbbf24] to-[#f59e0b] p-3 shadow-lg"><span class="text-2xl">🪙</span>
+       <div class="flex flex-col"><span class="text-[10px] text-white/80 font-medium" data-translate="coins_balance">Баланс монет</span> <span id="coinBalance" class="text-lg font-bold text-white">0</span>
+       </div><button id="exchangeCoinsBtn" class="ml-2 focus-ring px-3 py-1.5 rounded-xl bg-white text-[#f59e0b] text-xs font-semibold hover:bg-[#fffbeb] transition-colors" data-translate="exchange"> Обменять </button>
+      </div>
+      <div class="flex items-center gap-2 rounded-2xl bg-white p-1 shadow-md"><button data-lang="az" class="lang-btn focus-ring px-3 py-2 rounded-xl text-xs font-semibold text-[#064e3b] hover:bg-[#f0fdfa] transition-colors"> AZ </button> <button data-lang="ru" class="lang-btn focus-ring px-3 py-2 rounded-xl text-xs font-semibold bg-[#22c55e] text-white transition-colors"> RU </button> <button data-lang="en" class="lang-btn focus-ring px-3 py-2 rounded-xl text-xs font-semibold text-[#064e3b] hover:bg-[#f0fdfa] transition-colors"> EN </button>
+      </div><button class="focus-ring inline-flex items-center justify-center px-5 py-3 rounded-2xl bg-[#22c55e] text-white text-sm md:text-base font-semibold shadow-lg hover:bg-[#16a34a] transition-colors" data-translate="cta_button"> Начать мой экопуть </button>
+     </div>
+    </header>
+    <main class="w-full flex-1 flex flex-col gap-6"><!-- ОБРАЗОВАТЕЛЬНЫЙ КОНТЕНТ -->
+     <section class="rounded-3xl bg-gradient-to-br from-[#fef3c7] to-[#fde68a] p-5 md:p-6 flex flex-col gap-5 shadow-md">
+      <div class="flex items-center gap-3">
+       <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#f59e0b] to-[#d97706] flex items-center justify-center shadow-md"><span class="text-3xl">📚</span>
+       </div>
+       <div>
+        <h2 class="text-xl md:text-2xl font-bold text-[#064e3b]" data-translate="education_title">Экологическое образование</h2>
+        <p class="text-sm text-[#78350f] mt-1" data-translate="education_subtitle">Узнайте, как ваши действия влияют на природу Азербайджана</p>
+       </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+       <article class="rounded-2xl bg-white p-4 flex flex-col gap-3 shadow-sm hover:shadow-md transition-shadow">
+        <div class="flex items-center gap-2"><span class="text-2xl">🌊</span>
+         <h3 class="text-base font-bold text-[#064e3b]" data-translate="caspian_title">Каспийское море</h3>
+        </div>
+        <p class="text-xs text-[#047857]" data-translate="caspian_text">Каспий — крупнейшее озеро мира. Загрязнение нефтью и пластиком угрожает уникальной экосистеме и осетровым рыбам.</p>
+        <div class="flex items-center gap-2 text-[10px] text-[#0f766e]"><span>🐟 Осетровые под угрозой</span> <span>♻️ Нужна очистка</span>
+        </div>
+       </article>
+       <article class="rounded-2xl bg-white p-4 flex flex-col gap-3 shadow-sm hover:shadow-md transition-shadow">
+        <div class="flex items-center gap-2"><span class="text-2xl">🏔️</span>
+         <h3 class="text-base font-bold text-[#064e3b]" data-translate="mountains_title">Горы Кавказа</h3>
+        </div>
+        <p class="text-xs text-[#047857]" data-translate="mountains_text">Леса Кавказских гор производят кислород и защищают от эрозии. Вырубка и пожары разрушают эту систему.</p>
+        <div class="flex items-center gap-2 text-[10px] text-[#0f766e]"><span>🌲 Защита лесов</span> <span>🔥 Предотвращение пожаров</span>
+        </div>
+       </article>
+       <article class="rounded-2xl bg-white p-4 flex flex-col gap-3 shadow-sm hover:shadow-md transition-shadow">
+        <div class="flex items-center gap-2"><span class="text-2xl">🏙️</span>
+         <h3 class="text-base font-bold text-[#064e3b]" data-translate="baku_title">Экология Баку</h3>
+        </div>
+        <p class="text-xs text-[#047857]" data-translate="baku_text">Столица сталкивается с загрязнением воздуха от транспорта и промышленности. Зелёные зоны и чистый транспорт — решение.</p>
+        <div class="flex items-center gap-2 text-[10px] text-[#0f766e]"><span>🚌 Общественный транспорт</span> <span>🌳 Больше парков</span>
+        </div>
+       </article>
+       <article class="rounded-2xl bg-white p-4 flex flex-col gap-3 shadow-sm hover:shadow-md transition-shadow">
+        <div class="flex items-center gap-2"><span class="text-2xl">♻️</span>
+         <h3 class="text-base font-bold text-[#064e3b]" data-translate="recycling_title">Переработка отходов</h3>
+        </div>
+        <p class="text-xs text-[#047857]" data-translate="recycling_text">Азербайджан развивает систему раздельного сбора. Каждая тонна переработанного пластика спасает природу.</p>
+        <div class="flex items-center gap-2 text-[10px] text-[#0f766e]"><span>🗑️ Сортировка мусора</span> <span>♻️ Вторая жизнь вещей</span>
+        </div>
+       </article>
+      </div>
+     </section><!-- КАЛЬКУЛЯТОР ЭКОЛОГИЧЕСКОГО СЛЕДА -->
+     <section class="rounded-3xl bg-gradient-to-br from-[#fef3c7] to-[#fde68a] p-5 md:p-6 flex flex-col gap-5 shadow-md">
+      <div class="flex items-center gap-3">
+       <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#f59e0b] to-[#d97706] flex items-center justify-center shadow-md"><span class="text-3xl">👣</span>
+       </div>
+       <div>
+        <h2 class="text-xl md:text-2xl font-bold text-[#064e3b]" data-translate="footprint_title">Личный экологический след</h2>
+        <p class="text-sm text-[#78350f] mt-1" data-translate="footprint_subtitle">Введите свои привычки — узнайте, как вы помогаете природе и что можно улучшить</p>
+       </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+       <div class="rounded-2xl bg-white p-4 flex flex-col gap-3"><label for="transport" class="text-sm font-semibold text-[#064e3b]" data-translate="transport_label"> Транспорт до школы/работы </label> <select id="transport" class="focus-ring w-full px-4 py-2 rounded-xl border-2 border-[#d1d5db] text-sm text-[#064e3b]"> <option value="walk" data-translate="transport_walk">Пешком</option> <option value="bike" data-translate="transport_bike">Велосипед</option> <option value="public" selected data-translate="transport_public">Автобус / метро</option> <option value="car" data-translate="transport_car">Личный автомобиль</option> </select>
+       </div>
+       <div class="rounded-2xl bg-white p-4 flex flex-col gap-3"><label for="bottles" class="text-sm font-semibold text-[#064e3b]" data-translate="bottles_label"> Пластиковые бутылки в день </label> <input type="number" id="bottles" value="1" min="0" max="10" class="focus-ring w-full px-4 py-2 rounded-xl border-2 border-[#d1d5db] text-sm text-[#064e3b]">
+       </div>
+       <div class="rounded-2xl bg-white p-4 flex flex-col gap-3"><label for="meat" class="text-sm font-semibold text-[#064e3b]" data-translate="meat_label"> Приёмы пищи с мясом в день </label> <input type="number" id="meat" value="2" min="0" max="5" class="focus-ring w-full px-4 py-2 rounded-xl border-2 border-[#d1d5db] text-sm text-[#064e3b]">
+       </div>
+       <div class="rounded-2xl bg-white p-4 flex flex-col gap-3"><label for="recycling" class="text-sm font-semibold text-[#064e3b]" data-translate="recycling_label"> Сдаёте ли отходы на переработку? </label> <select id="recycling" class="focus-ring w-full px-4 py-2 rounded-xl border-2 border-[#d1d5db] text-sm text-[#064e3b]"> <option value="no" data-translate="recycling_no">Пока нет</option> <option value="sometimes" data-translate="recycling_sometimes">Иногда</option> <option value="yes" data-translate="recycling_yes">Да, регулярно</option> </select>
+       </div>
+      </div><button id="calculateFootprint" class="focus-ring w-full px-5 py-3 rounded-2xl bg-[#22c55e] text-white text-sm font-semibold shadow-lg hover:bg-[#16a34a] transition-colors" data-translate="calculate_button"> Рассчитать мой экослед </button>
+      <div id="footprintResult" class="hidden rounded-2xl bg-white p-4 flex flex-col gap-3">
+       <h3 class="text-base font-bold text-[#064e3b]" data-translate="your_footprint">Ваш экологический след:</h3>
+       <div class="grid grid-cols-2 gap-3">
+        <div class="flex flex-col gap-1"><span class="text-xs text-[#0f766e]" data-translate="co2_per_day">CO₂ в день:</span> <span id="dailyCO2" class="text-lg font-bold text-[#064e3b]">0 кг</span>
+        </div>
+        <div class="flex flex-col gap-1"><span class="text-xs text-[#0f766e]" data-translate="plastic_per_month">Пластик в месяц:</span> <span id="monthlyPlastic" class="text-lg font-bold text-[#064e3b]">0 кг</span>
+        </div>
+       </div>
+       <p id="footprintAdvice" class="text-xs text-[#047857] mt-2"></p>
+      </div>
+     </section><!-- ДАВАЙТЕ НАЧНЁМ С СЕБЯ -->
+     <section class="rounded-3xl bg-gradient-to-br from-[#10b981] to-[#059669] p-5 md:p-6 flex flex-col gap-4 shadow-md text-white">
+      <div class="flex items-center gap-3">
+       <div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center shadow-md"><span class="text-3xl">🌱</span>
+       </div>
+       <div>
+        <h2 class="text-xl md:text-2xl font-bold" data-translate="start_with_yourself_title">Давайте начнём с себя</h2>
+       </div>
+      </div>
+      <div class="rounded-2xl bg-white/10 backdrop-blur-sm p-4 flex flex-col gap-3">
+       <p class="text-sm leading-relaxed" data-translate="start_with_yourself_text">Большие изменения начинаются с маленьких шагов: одной выключенной лампы, одной несожжённой кучи листьев, одной прогулки пешком, одной жалобы на свалку, одного класса, собравшего макулатуру.</p>
+       <p class="text-sm leading-relaxed" data-translate="start_with_yourself_mission">YaşılAddım создан как инструмент, который показывает, что ваши усилия не теряются: они складываются в общую картину по школе, району и всей стране. Давайте начнём с себя — и покажем, как меняется Азербайджан, когда каждый делает хотя бы один зелёный шаг в день.</p>
+      </div>
+     </section><!-- ЭКОЛОГИЧЕСКИЕ ЗАДАЧИ -->
+     <section class="rounded-3xl bg-white p-5 md:p-6 flex flex-col gap-5 shadow-md">
+      <div class="flex items-center gap-3">
+       <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#10b981] to-[#059669] flex items-center justify-center shadow-md"><span class="text-3xl">✅</span>
+       </div>
+       <div class="flex-1">
+        <h2 class="text-xl md:text-2xl font-bold text-[#064e3b]" data-translate="tasks_title">Экологические задачи</h2>
+        <p class="text-sm text-[#047857] mt-1" data-translate="tasks_subtitle">Выполняйте задания, зарабатывайте монеты и улучшайте экологию Азербайджана</p>
+       </div>
+      </div><!-- Кнопка показать/скрыть задачи --> <button id="toggleTasksBtn" class="focus-ring w-full px-5 py-3 rounded-2xl bg-[#22c55e] text-white text-sm font-semibold shadow-lg hover:bg-[#16a34a] transition-all flex items-center justify-center gap-2"> <span data-translate="show_tasks">Показать задачи</span>
+       <svg id="toggleTasksIcon" class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+       </svg></button> <!-- Контейнер задач (скрыт по умолчанию) -->
+      <div id="tasksContainer" class="hidden flex-col gap-5"><!-- Фильтры задач -->
+       <div class="flex flex-wrap gap-2"><button class="task-filter-btn active focus-ring px-4 py-2 rounded-2xl bg-[#22c55e] text-white text-xs font-semibold hover:bg-[#16a34a] transition-colors" data-category="all" data-translate="filter_all"> Все задачи </button> <button class="task-filter-btn focus-ring px-4 py-2 rounded-2xl bg-[#e0f2f1] text-[#064e3b] text-xs font-semibold hover:bg-[#ccf3ed] transition-colors" data-category="waste" data-translate="filter_waste"> Отходы </button> <button class="task-filter-btn focus-ring px-4 py-2 rounded-2xl bg-[#e0f2f1] text-[#064e3b] text-xs font-semibold hover:bg-[#ccf3ed] transition-colors" data-category="transport" data-translate="filter_transport"> Транспорт </button> <button class="task-filter-btn focus-ring px-4 py-2 rounded-2xl bg-[#e0f2f1] text-[#064e3b] text-xs font-semibold hover:bg-[#ccf3ed] transition-colors" data-category="water" data-translate="filter_water"> Вода </button> <button class="task-filter-btn focus-ring px-4 py-2 rounded-2xl bg-[#e0f2f1] text-[#064e3b] text-xs font-semibold hover:bg-[#ccf3ed] transition-colors" data-category="energy" data-translate="filter_energy"> Энергия </button> <button class="task-filter-btn focus-ring px-4 py-2 rounded-2xl bg-[#e0f2f1] text-[#064e3b] text-xs font-semibold hover:bg-[#ccf3ed] transition-colors" data-category="nature" data-translate="filter_nature"> Природа </button>
+       </div><!-- Список задач -->
+       <div id="tasksList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"><!-- Задачи добавляются через JS -->
+       </div>
+      </div>
+     </section><!-- СТАТИСТИКА ПОЛЬЗОВАТЕЛЯ -->
+     <section class="rounded-3xl bg-gradient-to-br from-[#ecfdf5] to-[#d1fae5] p-5 md:p-6 flex flex-col gap-5 shadow-md">
+      <div class="flex items-center gap-3">
+       <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#3b82f6] to-[#2563eb] flex items-center justify-center shadow-md"><span class="text-3xl">📊</span>
+       </div>
+       <div>
+        <h2 class="text-xl md:text-2xl font-bold text-[#064e3b]" data-translate="stats_title">Ваша статистика</h2>
+        <p class="text-sm text-[#047857] mt-1" data-translate="stats_subtitle">Посмотрите, какой вклад вы уже внесли в экологию</p>
+       </div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+       <div class="rounded-2xl bg-white p-4 flex flex-col gap-2 shadow-sm"><span class="text-2xl">✅</span> <span class="text-xs text-[#0f766e]" data-translate="completed_tasks">Выполнено задач</span> <span id="completedTasks" class="text-2xl font-bold text-[#064e3b]">0</span>
+       </div>
+       <div class="rounded-2xl bg-white p-4 flex flex-col gap-2 shadow-sm"><span class="text-2xl">🌳</span> <span class="text-xs text-[#0f766e]" data-translate="trees_saved">Спасено деревьев</span> <span id="treesSaved" class="text-2xl font-bold text-[#064e3b]">0</span>
+       </div>
+       <div class="rounded-2xl bg-white p-4 flex flex-col gap-2 shadow-sm"><span class="text-2xl">💧</span> <span class="text-xs text-[#0f766e]" data-translate="water_saved">Сохранено воды (л)</span> <span id="waterSaved" class="text-2xl font-bold text-[#064e3b]">0</span>
+       </div>
+       <div class="rounded-2xl bg-white p-4 flex flex-col gap-2 shadow-sm"><span class="text-2xl">🌍</span> <span class="text-xs text-[#0f766e]" data-translate="co2_reduced">Снижено CO₂ (кг)</span> <span id="co2Reduced" class="text-2xl font-bold text-[#064e3b]">0</span>
+       </div>
+      </div>
+     </section><!-- ЛИДЕРБОРД -->
+     <section class="rounded-3xl bg-gradient-to-br from-[#ddd6fe] to-[#c4b5fd] p-5 md:p-6 flex flex-col gap-5 shadow-md">
+      <div class="flex items-center gap-3">
+       <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#8b5cf6] to-[#7c3aed] flex items-center justify-center shadow-md"><span class="text-3xl">🏆</span>
+       </div>
+       <div>
+        <h2 class="text-xl md:text-2xl font-bold text-[#064e3b]" data-translate="leaderboard_title">Лидеры экодвижения</h2>
+        <p class="text-sm text-[#6b21a8] mt-1" data-translate="leaderboard_subtitle">Топ-10 участников, которые делают Азербайджан зеленее</p>
+       </div>
+      </div>
+      <div class="flex flex-col gap-2">
+       <div class="rounded-2xl bg-gradient-to-r from-[#fbbf24] to-[#f59e0b] p-4 flex items-center gap-3 shadow-md"><span class="text-2xl">🥇</span>
+        <div class="flex-1">
+         <p class="text-sm font-bold text-white">Лейла М. · Баку</p>
+         <p class="text-xs text-white/80">127 задач · 15,400 монет</p>
+        </div>
+        <div class="text-right">
+         <p class="text-xs text-white/80">Вклад:</p>
+         <p class="text-xs text-white font-semibold">🌳 45 деревьев · 💧 2,100л · 🌍 180кг CO₂</p>
+        </div>
+       </div>
+       <div class="rounded-2xl bg-gradient-to-r from-[#d1d5db] to-[#9ca3af] p-4 flex items-center gap-3 shadow-md"><span class="text-2xl">🥈</span>
+        <div class="flex-1">
+         <p class="text-sm font-bold text-white">Эльнур А. · Гянджа</p>
+         <p class="text-xs text-white/80">98 задач · 11,200 монет</p>
+        </div>
+        <div class="text-right">
+         <p class="text-xs text-white/80">Вклад:</p>
+         <p class="text-xs text-white font-semibold">🌳 32 дерева · 💧 1,650л · 🌍 145кг CO₂</p>
+        </div>
+       </div>
+       <div class="rounded-2xl bg-gradient-to-r from-[#d97706] to-[#b45309] p-4 flex items-center gap-3 shadow-md"><span class="text-2xl">🥉</span>
+        <div class="flex-1">
+         <p class="text-sm font-bold text-white">Нигяр С. · Сумгаит</p>
+         <p class="text-xs text-white/80">84 задачи · 9,800 монет</p>
+        </div>
+        <div class="text-right">
+         <p class="text-xs text-white/80">Вклад:</p>
+         <p class="text-xs text-white font-semibold">🌳 28 деревьев · 💧 1,400л · 🌍 120кг CO₂</p>
+        </div>
+       </div>
+       <div class="rounded-2xl bg-white p-3 flex items-center gap-3 shadow-sm"><span class="text-lg font-bold text-[#6b21a8]">4</span>
+        <div class="flex-1">
+         <p class="text-xs font-semibold text-[#064e3b]">Рашад Т. · Шеки</p>
+         <p class="text-[10px] text-[#047857]">71 задача · 8,100 монет</p>
+        </div>
+       </div>
+       <div class="rounded-2xl bg-white p-3 flex items-center gap-3 shadow-sm"><span class="text-lg font-bold text-[#6b21a8]">5</span>
+        <div class="flex-1">
+         <p class="text-xs font-semibold text-[#064e3b]">Айсель К. · Баку</p>
+         <p class="text-[10px] text-[#047857]">65 задач · 7,400 монет</p>
+        </div>
+       </div>
+       <div class="rounded-2xl bg-white p-3 flex items-center gap-3 shadow-sm"><span class="text-lg font-bold text-[#6b21a8]">6</span>
+        <div class="flex-1">
+         <p class="text-xs font-semibold text-[#064e3b]">Фарид Г. · Ленкорань</p>
+         <p class="text-[10px] text-[#047857]">58 задач · 6,700 монет</p>
+        </div>
+       </div>
+       <div class="rounded-2xl bg-white p-3 flex items-center gap-3 shadow-sm"><span class="text-lg font-bold text-[#6b21a8]">7</span>
+        <div class="flex-1">
+         <p class="text-xs font-semibold text-[#064e3b]">Гюнель М. · Мингечевир</p>
+         <p class="text-[10px] text-[#047857]">52 задачи · 6,100 монет</p>
+        </div>
+       </div>
+       <div class="rounded-2xl bg-white p-3 flex items-center gap-3 shadow-sm"><span class="text-lg font-bold text-[#6b21a8]">8</span>
+        <div class="flex-1">
+         <p class="text-xs font-semibold text-[#064e3b]">Турал Н. · Нахчыван</p>
+         <p class="text-[10px] text-[#047857]">47 задач · 5,500 монет</p>
+        </div>
+       </div>
+       <div class="rounded-2xl bg-white p-3 flex items-center gap-3 shadow-sm"><span class="text-lg font-bold text-[#6b21a8]">9</span>
+        <div class="flex-1">
+         <p class="text-xs font-semibold text-[#064e3b]">Самира Б. · Баку</p>
+         <p class="text-[10px] text-[#047857]">43 задачи · 5,000 монет</p>
+        </div>
+       </div>
+       <div class="rounded-2xl bg-white p-3 flex items-center gap-3 shadow-sm"><span class="text-lg font-bold text-[#6b21a8]">10</span>
+        <div class="flex-1">
+         <p class="text-xs font-semibold text-[#064e3b]">Вугар Р. · Гянджа</p>
+         <p class="text-[10px] text-[#047857]">39 задач · 4,600 монет</p>
+        </div>
+       </div>
+      </div>
+     </section><!-- ЭКОЛОГИЧЕСКАЯ СТАТИСТИКА -->
+     <section class="rounded-3xl bg-gradient-to-br from-[#ddd6fe] to-[#c4b5fd] p-5 md:p-6 flex flex-col gap-5 shadow-md">
+      <div class="flex items-center gap-3">
+       <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#8b5cf6] to-[#7c3aed] flex items-center justify-center shadow-md"><span class="text-3xl">📊</span>
+       </div>
+       <div>
+        <h2 class="text-xl md:text-2xl font-bold text-[#064e3b]" data-translate="eco_stats_title">Экологическая статистика: мир и Азербайджан</h2>
+        <p class="text-sm text-[#6b21a8] mt-1" data-translate="eco_stats_subtitle">Сравнение ключевых показателей и потенциал для улучшения</p>
+       </div>
+      </div>
+      <div class="overflow-x-auto eco-scrollbar">
+       <table class="w-full text-left">
+        <thead>
+         <tr class="border-b-2 border-[#8b5cf6]">
+          <th class="p-3 text-xs font-bold text-[#064e3b]" data-translate="indicator">Показатель</th>
+          <th class="p-3 text-xs font-bold text-[#064e3b]" data-translate="world">Мир</th>
+          <th class="p-3 text-xs font-bold text-[#064e3b]" data-translate="azerbaijan">Азербайджан</th>
+          <th class="p-3 text-xs font-bold text-[#064e3b]" data-translate="comment">Комментарий</th>
+         </tr>
+        </thead>
+        <tbody class="text-xs">
+         <tr class="border-b border-[#e9d5ff]">
+          <td class="p-3 font-semibold text-[#064e3b]" data-translate="co2_per_capita">Выбросы CO₂ на душу, т/год</td>
+          <td class="p-3 text-[#6b21a8]">4,7</td>
+          <td class="p-3 text-[#6b21a8]">~3,5</td>
+          <td class="p-3 text-[#047857]" data-translate="co2_comment">важно снижать</td>
+         </tr>
+         <tr class="border-b border-[#e9d5ff]">
+          <td class="p-3 font-semibold text-[#064e3b]" data-translate="recycling_rate">Доля отходов на переработку</td>
+          <td class="p-3 text-[#6b21a8]">~19%</td>
+          <td class="p-3 text-[#6b21a8]">~10–12%</td>
+          <td class="p-3 text-[#047857]" data-translate="recycling_comment">потенциал роста</td>
+         </tr>
+         <tr class="border-b border-[#e9d5ff]">
+          <td class="p-3 font-semibold text-[#064e3b]" data-translate="awareness">Горожане, знающие о переработке</td>
+          <td class="p-3 text-[#6b21a8]">~60%</td>
+          <td class="p-3 text-[#6b21a8]">~40–45%</td>
+          <td class="p-3 text-[#047857]" data-translate="awareness_comment">нужна просветработа</td>
+         </tr>
+         <tr class="border-b border-[#e9d5ff]">
+          <td class="p-3 font-semibold text-[#064e3b]" data-translate="students_eco">Школьники в эко-акциях</td>
+          <td class="p-3 text-[#6b21a8]">~25%</td>
+          <td class="p-3 text-[#6b21a8]">~18–20%</td>
+          <td class="p-3 text-[#047857]" data-translate="students_comment">YaşılAddım увеличит это</td>
+         </tr>
+         <tr class="border-b border-[#e9d5ff]">
+          <td class="p-3 font-semibold text-[#064e3b]" data-translate="public_transport">Использование общ. транспорта</td>
+          <td class="p-3 text-[#6b21a8]">~37% поездок</td>
+          <td class="p-3 text-[#6b21a8]">выше среднего</td>
+          <td class="p-3 text-[#047857]" data-translate="transport_comment">плюс к экологии</td>
+         </tr>
+         <tr>
+          <td class="p-3 font-semibold text-[#064e3b]" data-translate="sorting_households">Домохозяйства, сортирующие отходы</td>
+          <td class="p-3 text-[#6b21a8]">~28%</td>
+          <td class="p-3 text-[#6b21a8]">~10–12%</td>
+          <td class="p-3 text-[#047857]" data-translate="sorting_comment">важно развивать</td>
+         </tr>
+        </tbody>
+       </table>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mt-3">
+       <div class="rounded-2xl bg-white p-3 text-center">
+        <div class="text-2xl font-bold text-[#8b5cf6]">
+         58%
+        </div>
+        <div class="text-[10px] text-[#6b21a8] mt-1" data-translate="students_awareness">
+         Осведомлённость школьников об экологии
+        </div>
+       </div>
+       <div class="rounded-2xl bg-white p-3 text-center">
+        <div class="text-2xl font-bold text-[#8b5cf6]">
+         42%
+        </div>
+        <div class="text-[10px] text-[#6b21a8] mt-1" data-translate="cleanup_readiness">
+         Готовность участвовать в субботниках
+        </div>
+       </div>
+       <div class="rounded-2xl bg-white p-3 text-center">
+        <div class="text-2xl font-bold text-[#8b5cf6]">
+         30%
+        </div>
+        <div class="text-[10px] text-[#6b21a8] mt-1" data-translate="battery_knowledge">
+         Знают, куда сдать батарейки
+        </div>
+       </div>
+       <div class="rounded-2xl bg-white p-3 text-center">
+        <div class="text-2xl font-bold text-[#8b5cf6]">
+         47%
+        </div>
+        <div class="text-[10px] text-[#6b21a8] mt-1" data-translate="reusable_bags">
+         Используют многоразовые сумки
+        </div>
+       </div>
+       <div class="rounded-2xl bg-white p-3 text-center">
+        <div class="text-2xl font-bold text-[#8b5cf6]">
+         26%
+        </div>
+        <div class="text-[10px] text-[#6b21a8] mt-1" data-translate="eco_participation">
+         Участвовали в эко-инициативе
+        </div>
+       </div>
+       <div class="rounded-2xl bg-white p-3 text-center">
+        <div class="text-2xl font-bold text-[#8b5cf6]">
+         12%
+        </div>
+        <div class="text-[10px] text-[#6b21a8] mt-1" data-translate="regular_sorting">
+         Регулярно сортируют отходы
+        </div>
+       </div>
+      </div>
+     </section><!-- ЭКОЛОГИЧЕСКАЯ КАРТА -->
+     <section class="rounded-3xl bg-white p-5 md:p-6 flex flex-col gap-5 shadow-md">
+      <div class="flex items-center gap-3">
+       <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#8b5cf6] to-[#7c3aed] flex items-center justify-center shadow-md"><span class="text-3xl">🗺️</span>
+       </div>
+       <div>
+        <h2 class="text-xl md:text-2xl font-bold text-[#064e3b]" data-translate="map_title">Экологическая карта Азербайджана</h2>
+        <p class="text-sm text-[#047857] mt-1" data-translate="map_subtitle">Красные зоны — критическое загрязнение, зелёные — благоприятная экология</p>
+       </div>
+      </div>
+      <div class="rounded-2xl bg-gradient-to-br from-[#e0f2f1] via-[#b2dfdb] to-[#80cbc4] p-4 relative overflow-hidden"><!-- Фоновые декоративные элементы -->
+       <div class="absolute inset-0 opacity-10">
+        <svg class="w-full h-full" viewbox="0 0 600 400"><circle cx="50" cy="50" r="30" fill="#10b981" /> <circle cx="550" cy="80" r="40" fill="#059669" /> <circle cx="100" cy="350" r="35" fill="#10b981" /> <circle cx="500" cy="320" r="25" fill="#059669" /> <path d="M 0 200 Q 150 180 300 200 T 600 200" stroke="#10b981" stroke-width="3" fill="none" /> <path d="M 0 250 Q 150 230 300 250 T 600 250" stroke="#059669" stroke-width="2" fill="none" />
+        </svg>
+       </div>
+       <svg viewbox="0 0 600 400" class="w-full h-auto relative z-10" aria-label="Карта экологических зон Азербайджана"><defs>
+         <filter id="shadow">
+          <fedropshadow dx="0" dy="2" stddeviation="3" flood-opacity="0.3" />
+         </filter>
+         <lineargradient id="seaGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.4" />
+          <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.6" />
+         </lineargradient>
+         <lineargradient id="landGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#d1fae5" />
+          <stop offset="50%" stop-color="#a7f3d0" />
+          <stop offset="100%" stop-color="#6ee7b7" />
+         </lineargradient>
+        </defs> <!-- Каспийское море --> <path d="M 0 0 L 200 0 L 200 400 L 0 400 Z" fill="url(#seaGradient)" /> <text x="100" y="200" text-anchor="middle" fill="#1e40af" font-size="16" font-weight="bold" opacity="0.5">
+         Каспий
+        </text> <!-- Территория Азербайджана --> <path d="M 200 120 L 280 100 L 350 110 L 420 130 L 480 150 L 540 180 L 580 220 L 590 260 L 580 300 L 550 330 L 500 350 L 450 360 L 400 365 L 350 360 L 300 350 L 250 330 L 220 300 L 200 260 L 190 220 L 195 180 L 200 140 Z" fill="url(#landGradient)" stroke="#047857" stroke-width="2.5" opacity="0.9" /> <!-- Горы (декоративные элементы) --> <path d="M 400 130 L 420 100 L 440 130 Z" fill="#6b7280" opacity="0.3" /> <path d="M 450 140 L 470 110 L 490 140 Z" fill="#6b7280" opacity="0.3" /> <path d="M 500 160 L 520 130 L 540 160 Z" fill="#6b7280" opacity="0.3" /> <!-- ГОРОДА --> <!-- Баку (красная зона - высокое загрязнение) --> <g data-zone="baku" class="zone-marker" style="cursor: pointer;">
+         <circle cx="240" cy="200" r="38" fill="#dc2626" opacity="0.75" filter="url(#shadow)" />
+         <circle cx="240" cy="200" r="32" fill="#ef4444" opacity="0.5" />
+         <text x="240" y="205" text-anchor="middle" fill="white" font-size="14" font-weight="bold">
+          Баку
+         </text>
+        </g> <!-- Гянджа (оранжевая зона - среднее загрязнение) --> <g data-zone="ganja" class="zone-marker" style="cursor: pointer;">
+         <circle cx="380" cy="200" r="30" fill="#f59e0b" opacity="0.75" filter="url(#shadow)" />
+         <circle cx="380" cy="200" r="24" fill="#fbbf24" opacity="0.5" />
+         <text x="380" y="205" text-anchor="middle" fill="white" font-size="12" font-weight="bold">
+          Гянджа
+         </text>
+        </g> <!-- Сумгаит (красная зона - промышленное загрязнение) --> <g data-zone="sumgait" class="zone-marker" style="cursor: pointer;">
+         <circle cx="260" cy="160" r="26" fill="#dc2626" opacity="0.75" filter="url(#shadow)" />
+         <circle cx="260" cy="160" r="20" fill="#ef4444" opacity="0.5" />
+         <text x="260" y="164" text-anchor="middle" fill="white" font-size="11" font-weight="bold">
+          Сумгаит
+         </text>
+        </g> <!-- Шеки (зелёная зона - чистая экология) --> <g data-zone="sheki" class="zone-marker" style="cursor: pointer;">
+         <circle cx="450" cy="140" r="26" fill="#10b981" opacity="0.85" filter="url(#shadow)" />
+         <circle cx="450" cy="140" r="20" fill="#34d399" opacity="0.5" />
+         <text x="450" y="145" text-anchor="middle" fill="white" font-size="11" font-weight="bold">
+          Шеки
+         </text>
+        </g> <!-- Ленкорань (зелёная зона - природная зона) --> <g data-zone="lankaran" class="zone-marker" style="cursor: pointer;">
+         <circle cx="320" cy="340" r="24" fill="#10b981" opacity="0.85" filter="url(#shadow)" />
+         <circle cx="320" cy="340" r="18" fill="#34d399" opacity="0.5" />
+         <text x="320" y="344" text-anchor="middle" fill="white" font-size="10" font-weight="bold">
+          Ленкорань
+         </text>
+        </g> <!-- Мингечевир (жёлто-зелёная зона) --> <g data-zone="mingachevir" class="zone-marker" style="cursor: pointer;">
+         <circle cx="400" cy="170" r="24" fill="#84cc16" opacity="0.8" filter="url(#shadow)" />
+         <circle cx="400" cy="170" r="18" fill="#a3e635" opacity="0.5" />
+         <text x="400" y="174" text-anchor="middle" fill="white" font-size="10" font-weight="bold">
+          Мингечевир
+         </text>
+        </g> <!-- Нахчыван (жёлтая зона) --> <g data-zone="nakhchivan" class="zone-marker" style="cursor: pointer;">
+         <circle cx="480" cy="280" r="24" fill="#eab308" opacity="0.8" filter="url(#shadow)" />
+         <circle cx="480" cy="280" r="18" fill="#facc15" opacity="0.5" />
+         <text x="480" y="284" text-anchor="middle" fill="white" font-size="10" font-weight="bold">
+          Нахчыван
+         </text>
+        </g> <!-- Ширван (жёлто-оранжевая зона) --> <g data-zone="shirvan" class="zone-marker" style="cursor: pointer;">
+         <circle cx="300" cy="240" r="22" fill="#f59e0b" opacity="0.75" filter="url(#shadow)" />
+         <circle cx="300" cy="240" r="16" fill="#fbbf24" opacity="0.5" />
+         <text x="300" y="244" text-anchor="middle" fill="white" font-size="10" font-weight="bold">
+          Ширван
+         </text>
+        </g> <!-- Загатала (зелёная зона - горная местность) --> <g data-zone="zagatala" class="zone-marker" style="cursor: pointer;">
+         <circle cx="480" cy="120" r="22" fill="#10b981" opacity="0.85" filter="url(#shadow)" />
+         <circle cx="480" cy="120" r="16" fill="#34d399" opacity="0.5" />
+         <text x="480" y="124" text-anchor="middle" fill="white" font-size="9" font-weight="bold">
+          Загатала
+         </text>
+        </g> <!-- Губа (зелёная зона) --> <g data-zone="guba" class="zone-marker" style="cursor: pointer;">
+         <circle cx="340" cy="120" r="20" fill="#10b981" opacity="0.85" filter="url(#shadow)" />
+         <circle cx="340" cy="120" r="14" fill="#34d399" opacity="0.5" />
+         <text x="340" y="124" text-anchor="middle" fill="white" font-size="9" font-weight="bold">
+          Губа
+         </text>
+        </g> <!-- Астара (зелёная зона - граница с Ираном) --> <g data-zone="astara" class="zone-marker" style="cursor: pointer;">
+         <circle cx="280" cy="370" r="20" fill="#10b981" opacity="0.85" filter="url(#shadow)" />
+         <circle cx="280" cy="370" r="14" fill="#34d399" opacity="0.5" />
+         <text x="280" y="374" text-anchor="middle" fill="white" font-size="9" font-weight="bold">
+          Астара
+         </text>
+        </g> <!-- Агдам (оранжевая зона - восстановление после конфликта) --> <g data-zone="agdam" class="zone-marker" style="cursor: pointer;">
+         <circle cx="420" cy="240" r="20" fill="#f59e0b" opacity="0.75" filter="url(#shadow)" />
+         <circle cx="420" cy="240" r="14" fill="#fbbf24" opacity="0.5" />
+         <text x="420" y="244" text-anchor="middle" fill="white" font-size="9" font-weight="bold">
+          Агдам
+         </text>
+        </g>
+       </svg><!-- Легенда -->
+       <div class="mt-4 flex flex-wrap gap-3 text-xs relative z-10">
+        <div class="flex items-center gap-2">
+         <div class="w-4 h-4 rounded-full bg-[#dc2626]"></div><span class="text-[#064e3b] font-medium">Критическое загрязнение</span>
+        </div>
+        <div class="flex items-center gap-2">
+         <div class="w-4 h-4 rounded-full bg-[#f59e0b]"></div><span class="text-[#064e3b] font-medium">Среднее загрязнение</span>
+        </div>
+        <div class="flex items-center gap-2">
+         <div class="w-4 h-4 rounded-full bg-[#eab308]"></div><span class="text-[#064e3b] font-medium">Умеренное</span>
+        </div>
+        <div class="flex items-center gap-2">
+         <div class="w-4 h-4 rounded-full bg-[#84cc16]"></div><span class="text-[#064e3b] font-medium">Хорошая экология</span>
+        </div>
+        <div class="flex items-center gap-2">
+         <div class="w-4 h-4 rounded-full bg-[#10b981]"></div><span class="text-[#064e3b] font-medium">Отличная экология</span>
+        </div>
+       </div>
+      </div>
+     </section>
+    </main><!-- СОВЕТЫ ПО ЭКОЛОГИИ -->
+    <section class="rounded-3xl bg-gradient-to-br from-[#ecfdf5] to-[#d1fae5] p-5 md:p-6 flex flex-col gap-5 shadow-md">
+     <div class="flex items-center gap-3">
+      <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#10b981] to-[#059669] flex items-center justify-center shadow-md"><span class="text-3xl">💡</span>
+      </div>
+      <div>
+       <h2 class="text-xl md:text-2xl font-bold text-[#064e3b]" data-translate="tips_title">Советы по экологии и причины загрязнения</h2>
+       <p class="text-sm text-[#047857] mt-1" data-translate="tips_subtitle">Что загрязняет среду, как это исправить и с чего начать лично вам</p>
+      </div>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <article class="rounded-2xl bg-white p-4 flex flex-col gap-3 shadow-sm">
+       <div class="flex items-center gap-2"><span class="text-2xl">🗑️</span>
+        <h3 class="text-base font-bold text-[#064e3b]" data-translate="waste_problem">Мусор и свалки</h3>
+       </div>
+       <p class="text-xs text-[#047857]" data-translate="waste_cause"><strong>Причина:</strong> одноразовый пластик, отсутствие сортировки, выброс мусора в неположенных местах.</p>
+       <p class="text-xs text-[#10b981]" data-translate="waste_solution"><strong>Решение:</strong> раздельный сбор, сдача вторсырья, жалобы через карту YaşılAddım, установка контейнеров.</p>
+      </article>
+      <article class="rounded-2xl bg-white p-4 flex flex-col gap-3 shadow-sm">
+       <div class="flex items-center gap-2"><span class="text-2xl">🚗</span>
+        <h3 class="text-base font-bold text-[#064e3b]" data-translate="transport_problem">Выбросы транспорта</h3>
+       </div>
+       <p class="text-xs text-[#047857]" data-translate="transport_cause"><strong>Причина:</strong> большое количество личных авто, пробки, старые двигатели.</p>
+       <p class="text-xs text-[#10b981]" data-translate="transport_solution"><strong>Решение:</strong> общественный транспорт, объединение поездок, пешие и велопоездки, развитие велодорожек.</p>
+      </article>
+      <article class="rounded-2xl bg-white p-4 flex flex-col gap-3 shadow-sm">
+       <div class="flex items-center gap-2"><span class="text-2xl">💧</span>
+        <h3 class="text-base font-bold text-[#064e3b]" data-translate="water_problem">Загрязнение воды</h3>
+       </div>
+       <p class="text-xs text-[#047857]" data-translate="water_cause"><strong>Причина:</strong> сброс бытовых и промышленных стоков, мусор на пляжах, неочищенные сточные воды.</p>
+       <p class="text-xs text-[#10b981]" data-translate="water_solution"><strong>Решение:</strong> очистные сооружения, контроль предприятий, субботники на берегах, запрет пластика на пляжах.</p>
+      </article>
+      <article class="rounded-2xl bg-white p-4 flex flex-col gap-3 shadow-sm">
+       <div class="flex items-center gap-2"><span class="text-2xl">⚡</span>
+        <h3 class="text-base font-bold text-[#064e3b]" data-translate="consumption_problem">Нерациональное потребление</h3>
+       </div>
+       <p class="text-xs text-[#047857]" data-translate="consumption_cause"><strong>Причина:</strong> лишний свет, вода, ненужные покупки, быстро меняемая техника и одежда.</p>
+       <p class="text-xs text-[#10b981]" data-translate="consumption_solution"><strong>Решение:</strong> эко-привычки, экономия ресурсов, покупка б/у, ремонт вместо выбрасывания, культура «меньше, но лучше».</p>
+      </article>
+     </div>
+     <div class="rounded-2xl bg-white p-4 flex flex-col gap-3">
+      <h3 class="text-base font-bold text-[#064e3b]" data-translate="simple_steps">Простые шаги для каждого:</h3>
+      <div class="overflow-x-auto eco-scrollbar">
+       <table class="w-full text-left text-xs">
+        <thead>
+         <tr class="border-b-2 border-[#10b981]">
+          <th class="p-2 font-bold text-[#064e3b]" data-translate="step">Шаг</th>
+          <th class="p-2 font-bold text-[#064e3b]" data-translate="benefit">Что это даёт</th>
+          <th class="p-2 font-bold text-[#064e3b]" data-translate="platform_help">Как YaşılAddım помогает</th>
+         </tr>
+        </thead>
+        <tbody>
+         <tr class="border-b border-[#d1fae5]">
+          <td class="p-2 text-[#064e3b]" data-translate="step1">Сортировать бумагу и пластик</td>
+          <td class="p-2 text-[#047857]" data-translate="benefit1">Меньше мусора на свалках</td>
+          <td class="p-2 text-[#10b981]" data-translate="help1">Показывает пункты сдачи, считает вклад</td>
+         </tr>
+         <tr class="border-b border-[#d1fae5]">
+          <td class="p-2 text-[#064e3b]" data-translate="step2">Ходить пешком 1–2 раза в неделю</td>
+          <td class="p-2 text-[#047857]" data-translate="benefit2">Меньше CO₂, больше здоровья</td>
+          <td class="p-2 text-[#10b981]" data-translate="help2">Фиксирует эко-поездки, даёт баллы</td>
+         </tr>
+         <tr class="border-b border-[#d1fae5]">
+          <td class="p-2 text-[#064e3b]" data-translate="step3">Отказ от одноразовых пакетов</td>
+          <td class="p-2 text-[#047857]" data-translate="benefit3">Снижение пластика в природе</td>
+          <td class="p-2 text-[#10b981]" data-translate="help3">Напоминает, показывает статистику</td>
+         </tr>
+         <tr class="border-b border-[#d1fae5]">
+          <td class="p-2 text-[#064e3b]" data-translate="step4">Участвовать в уборках</td>
+          <td class="p-2 text-[#047857]" data-translate="benefit4">Чище среда, пример для других</td>
+          <td class="p-2 text-[#10b981]" data-translate="help4">Даёт задания, рейтинг районов</td>
+         </tr>
+         <tr class="border-b border-[#d1fae5]">
+          <td class="p-2 text-[#064e3b]" data-translate="step5">Сообщать о свалках</td>
+          <td class="p-2 text-[#047857]" data-translate="benefit5">Проблемы видят службы</td>
+          <td class="p-2 text-[#10b981]" data-translate="help5">Карта жалоб и статус обработки</td>
+         </tr>
+         <tr>
+          <td class="p-2 text-[#064e3b]" data-translate="step6">Рассказывать об экологии</td>
+          <td class="p-2 text-[#047857]" data-translate="benefit6">Больше людей подключаются</td>
+          <td class="p-2 text-[#10b981]" data-translate="help6">Материалы, игры, квесты для школ</td>
+         </tr>
+        </tbody>
+       </table>
+      </div>
+     </div>
+     <div class="rounded-2xl bg-gradient-to-r from-[#10b981] to-[#059669] p-4 text-center shadow-md">
+      <p class="text-sm text-white font-semibold italic" data-translate="quote">«Мы не унаследовали Землю у своих предков, мы взяли её взаймы у своих детей»</p>
+     </div>
+    </section> <!-- FOOTER -->
+    <footer class="w-full pt-4 border-t border-[#0f766e]/10 flex flex-col gap-3">
+     <p class="text-[11px] md:text-xs text-[#0f766e] text-center" data-translate="footer_text">YaşılAddım · учебный прототип платформы для Министерства экологии и природных ресурсов Азербайджанской Республики</p>
+    </footer>
+   </div>
+  </div><!-- Модальное окно обмена монет -->
+  <div id="exchangeModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+   <div class="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl">
+    <div class="flex items-center justify-between mb-4">
+     <h3 class="text-xl font-bold text-[#064e3b]" data-translate="exchange_title">Обмен монет</h3><button id="closeModal" class="text-2xl text-[#0f766e] hover:text-[#064e3b]">×</button>
+    </div>
+    <div class="flex flex-col gap-4">
+     <div class="rounded-2xl bg-[#fef3c7] p-4 text-center">
+      <p class="text-sm text-[#78350f] mb-2" data-translate="exchange_rate">Курс обмена: 10,000 монет = 1 AZN</p>
+      <p class="text-xs text-[#92400e]" data-translate="exchange_note">Минимальная сумма для обмена: 10,000 монет</p>
+     </div>
+     <div class="flex items-center justify-between"><span class="text-sm text-[#064e3b]" data-translate="your_coins">Ваши монеты:</span> <span id="modalCoinBalance" class="text-lg font-bold text-[#064e3b]">0 🪙</span>
+     </div>
+     <div class="flex items-center justify-between"><span class="text-sm text-[#064e3b]" data-translate="you_get">Вы получите:</span> <span id="exchangeAmount" class="text-lg font-bold text-[#10b981]">0 AZN</span>
+     </div><button id="confirmExchange" class="w-full focus-ring px-5 py-3 rounded-2xl bg-[#22c55e] text-white text-sm font-semibold shadow-lg hover:bg-[#16a34a] transition-colors" data-translate="confirm_exchange"> Подтвердить обмен </button>
+     <p id="exchangeMessage" class="text-xs text-center text-[#047857]"></p>
+    </div>
+   </div>
+  </div>
+  <script>
+    // -------- ПЕРЕВОДЫ --------
+    const translations = {
+      ru: {
+        hero_title: "YaşılAddım — каждый шаг за зелёный Азербайджан",
+        hero_subtitle: "Единая цифровая платформа, которая превращает экологию в понятные шаги для школьников и жителей",
+        cta_button: "Начать мой экопуть",
+        coins_balance: "Баланс монет",
+        exchange: "Обменять",
+        education_title: "Экологическое образование",
+        education_subtitle: "Узнайте, как ваши действия влияют на природу Азербайджана",
+        caspian_title: "Каспийское море",
+        caspian_text: "Каспий — крупнейшее озеро мира. Загрязнение нефтью и пластиком угрожает уникальной экосистеме и осетровым рыбам.",
+        mountains_title: "Горы Кавказа",
+        mountains_text: "Леса Кавказских гор производят кислород и защищают от эрозии. Вырубка и пожары разрушают эту систему.",
+        baku_title: "Экология Баку",
+        baku_text: "Столица сталкивается с загрязнением воздуха от транспорта и промышленности. Зелёные зоны и чистый транспорт — решение.",
+        recycling_title: "Переработка отходов",
+        recycling_text: "Азербайджан развивает систему раздельного сбора. Каждая тонна переработанного пластика спасает природу.",
+        footprint_title: "Личный экологический след",
+        footprint_subtitle: "Введите свои привычки — узнайте, как вы помогаете природе и что можно улучшить",
+        footprint_good: "✅ Отличный результат! Вы заботитесь о природе. Продолжайте в том же духе!",
+        footprint_medium: "⚠️ Хороший результат, но есть куда расти. Попробуйте чаще ходить пешком и сортировать отходы.",
+        footprint_bad: "🔴 Ваш экослед выше среднего. Рекомендуем использовать общественный транспорт и отказаться от одноразового пластика.",
+        transport_label: "Транспорт до школы/работы",
+        transport_walk: "Пешком",
+        transport_bike: "Велосипед",
+        transport_public: "Автобус / метро",
+        transport_car: "Личный автомобиль",
+        bottles_label: "Пластиковые бутылки в день",
+        meat_label: "Приёмы пищи с мясом в день",
+        recycling_label: "Сдаёте ли отходы на переработку?",
+        recycling_no: "Пока нет",
+        recycling_sometimes: "Иногда",
+        recycling_yes: "Да, регулярно",
+        calculate_button: "Рассчитать мой экослед",
+        your_footprint: "Ваш экологический след:",
+        co2_per_day: "CO₂ в день:",
+        plastic_per_month: "Пластик в месяц:",
+        start_with_yourself_title: "Давайте начнём с себя",
+        start_with_yourself_text: "Большие изменения начинаются с маленьких шагов: одной выключенной лампы, одной несожжённой кучи листьев, одной прогулки пешком, одной жалобы на свалку, одного класса, собравшего макулатуру.",
+        start_with_yourself_mission: "YaşılAddım создан как инструмент, который показывает, что ваши усилия не теряются: они складываются в общую картину по школе, району и всей стране. Давайте начнём с себя — и покажем, как меняется Азербайджан, когда каждый делает хотя бы один зелёный шаг в день.",
+        tasks_title: "Экологические задачи",
+        tasks_subtitle: "Выполняйте задания, зарабатывайте монеты и улучшайте экологию Азербайджана",
+        show_tasks: "Показать задачи",
+        hide_tasks: "Скрыть задачи",
+        filter_all: "Все задачи",
+        filter_waste: "Отходы",
+        filter_transport: "Транспорт",
+        filter_water: "Вода",
+        filter_energy: "Энергия",
+        filter_nature: "Природа",
+        complete_task: "Выполнить",
+        task_completed: "Выполнено",
+        stats_title: "Ваша статистика",
+        stats_subtitle: "Посмотрите, какой вклад вы уже внесли в экологию",
+        completed_tasks: "Выполнено задач",
+        trees_saved: "Спасено деревьев",
+        water_saved: "Сохранено воды (л)",
+        co2_reduced: "Снижено CO₂ (кг)",
+        leaderboard_title: "Лидеры экодвижения",
+        leaderboard_subtitle: "Топ-10 участников, которые делают Азербайджан зеленее",
+        eco_stats_title: "Экологическая статистика: мир и Азербайджан",
+        eco_stats_subtitle: "Сравнение ключевых показателей и потенциал для улучшения",
+        indicator: "Показатель",
+        world: "Мир",
+        azerbaijan: "Азербайджан",
+        comment: "Комментарий",
+        co2_per_capita: "Выбросы CO₂ на душу, т/год",
+        co2_comment: "важно снижать",
+        recycling_rate: "Доля отходов на переработку",
+        recycling_comment: "потенциал роста",
+        awareness: "Горожане, знающие о переработке",
+        awareness_comment: "нужна просветработа",
+        students_eco: "Школьники в эко-акциях",
+        students_comment: "YaşılAddım увеличит это",
+        public_transport: "Использование общ. транспорта",
+        transport_comment: "плюс к экологии",
+        sorting_households: "Домохозяйства, сортирующие отходы",
+        sorting_comment: "важно развивать",
+        students_awareness: "Осведомлённость школьников об экологии",
+        cleanup_readiness: "Готовность участвовать в субботниках",
+        battery_knowledge: "Знают, куда сдать батарейки",
+        reusable_bags: "Используют многоразовые сумки",
+        eco_participation: "Участвовали в эко-инициативе",
+        regular_sorting: "Регулярно сортируют отходы",
+        map_title: "Экологическая карта Азербайджана",
+        map_subtitle: "Красные зоны — критическое загрязнение, зелёные — благоприятная экология",
+        tips_title: "Советы по экологии и причины загрязнения",
+        tips_subtitle: "Что загрязняет среду, как это исправить и с чего начать лично вам",
+        waste_problem: "Мусор и свалки",
+        waste_cause: "Причина: одноразовый пластик, отсутствие сортировки, выброс мусора в неположенных местах.",
+        waste_solution: "Решение: раздельный сбор, сдача вторсырья, жалобы через карту YaşılAddım, установка контейнеров.",
+        transport_problem: "Выбросы транспорта",
+        transport_cause: "Причина: большое количество личных авто, пробки, старые двигатели.",
+        transport_solution: "Решение: общественный транспорт, объединение поездок, пешие и велопоездки, развитие велодорожек.",
+        water_problem: "Загрязнение воды",
+        water_cause: "Причина: сброс бытовых и промышленных стоков, мусор на пляжах, неочищенные сточные воды.",
+        water_solution: "Решение: очистные сооружения, контроль предприятий, субботники на берегах, запрет пластика на пляжах.",
+        consumption_problem: "Нерациональное потребление",
+        consumption_cause: "Причина: лишний свет, вода, ненужные покупки, быстро меняемая техника и одежда.",
+        consumption_solution: "Решение: эко-привычки, экономия ресурсов, покупка б/у, ремонт вместо выбрасывания, культура «меньше, но лучше».",
+        simple_steps: "Простые шаги для каждого:",
+        step: "Шаг",
+        benefit: "Что это даёт",
+        platform_help: "Как YaşılAddım помогает",
+        step1: "Сортировать бумагу и пластик",
+        benefit1: "Меньше мусора на свалках",
+        help1: "Показывает пункты сдачи, считает вклад",
+        step2: "Ходить пешком 1–2 раза в неделю",
+        benefit2: "Меньше CO₂, больше здоровья",
+        help2: "Фиксирует эко-поездки, даёт баллы",
+        step3: "Отказ от одноразовых пакетов",
+        benefit3: "Снижение пластика в природе",
+        help3: "Напоминает, показывает статистику",
+        step4: "Участвовать в уборках",
+        benefit4: "Чище среда, пример для других",
+        help4: "Даёт задания, рейтинг районов",
+        step5: "Сообщать о свалках",
+        benefit5: "Проблемы видят службы",
+        help5: "Карта жалоб и статус обработки",
+        step6: "Рассказывать об экологии",
+        benefit6: "Больше людей подключаются",
+        help6: "Материалы, игры, квесты для школ",
+        quote: "«Мы не унаследовали Землю у своих предков, мы взяли её взаймы у своих детей»",
+        footer_text: "YaşılAddım · учебный прототип платформы для Министерства экологии и природных ресурсов Азербайджанской Республики",
+        exchange_title: "Обмен монет",
+        exchange_rate: "Курс обмена: 10,000 монет = 1 AZN",
+        exchange_note: "Минимальная сумма для обмена: 10,000 монет",
+        your_coins: "Ваши монеты:",
+        you_get: "Вы получите:",
+        confirm_exchange: "Подтвердить обмен",
+        exchange_success: "Обмен выполнен успешно!",
+        not_enough_coins: "Недостаточно монет для обмена (минимум 10,000)"
+      },
+      az: {
+        hero_title: "YaşılAddım — yaşıl Azərbaycan üçün hər addım",
+        hero_subtitle: "Məktəblilər və sakinlər üçün ekologiyanı aydın addımlara çevirən vahid rəqəmsal platforma",
+        cta_button: "Eko yoluma başla",
+        coins_balance: "Sikkə balansı",
+        exchange: "Dəyişdirmək",
+        education_title: "Ekoloji təhsil",
+        education_subtitle: "Hərəkətlərinizin Azərbaycan təbiətinə necə təsir etdiyini öyrənin",
+        caspian_title: "Xəzər dənizi",
+        caspian_text: "Xəzər — dünyanın ən böyük gölüdür. Neft və plastiklə çirklənmə unikal ekosistemə və nərə balıqlarına təhlükə yaradır.",
+        mountains_title: "Qafqaz dağları",
+        mountains_text: "Qafqaz dağlarının meşələri oksigen istehsal edir və eroziyadan qoruyur. Qırılma və yanğınlar bu sistemi məhv edir.",
+        baku_title: "Bakının ekologiyası",
+        baku_text: "Paytaxt nəqliyyat və sənayedən hava çirklənməsi ilə üzləşir. Yaşıl zonalar və təmiz nəqliyyat həll yoludur.",
+        recycling_title: "Tullantıların təkrar emalı",
+        recycling_text: "Azərbaycan ayrı-ayrı toplama sistemini inkişaf etdirir. Hər ton təkrar emal olunmuş plastik təbiəti xilas edir.",
+        footprint_title: "Şəxsi ekoloji iz",
+        footprint_subtitle: "Vərdişlərinizi daxil edin — təbiətə necə kömək etdiyinizi və nəyi yaxşılaşdıra biləcəyinizi öyrənin",
+        footprint_good: "✅ Əla nəticə! Təbiətə qayğı göstərirsiniz. Davam edin!",
+        footprint_medium: "⚠️ Yaxşı nəticə, amma inkişaf üçün yer var. Daha çox piyada gedin və tullantıları çeşidləyin.",
+        footprint_bad: "🔴 Sizin ekoloji iziniz orta səviyyədən yüksəkdir. İctimai nəqliyyatdan istifadə edin və birdəfəlik plastikdən imtina edin.",
+        transport_label: "Məktəbə/işə nəqliyyat",
+        transport_walk: "Piyada",
+        transport_bike: "Velosiped",
+        transport_public: "Avtobus / metro",
+        transport_car: "Şəxsi avtomobil",
+        bottles_label: "Gündə plastik butulkalar",
+        meat_label: "Gündə ətli yeməklər",
+        recycling_label: "Tullantıları təkrar emal üçün təhvil verirsiniz?",
+        recycling_no: "Hələ yox",
+        recycling_sometimes: "Bəzən",
+        recycling_yes: "Bəli, müntəzəm",
+        calculate_button: "Ekoloji izimi hesabla",
+        your_footprint: "Sizin ekoloji iziniz:",
+        co2_per_day: "Gündə CO₂:",
+        plastic_per_month: "Ayda plastik:",
+        start_with_yourself_title: "Gəlin özümüzdən başlayaq",
+        start_with_yourself_text: "Böyük dəyişikliklər kiçik addımlarla başlayır: bir söndürülmüş lampa, bir yandırılmamış yarpaq yığını, bir piyada gəzinti, bir zibil haqqında şikayət, kağız toplayan bir sinif.",
+        start_with_yourself_mission: "YaşılAddım sizin səylərinizin itməyəcəyini göstərən bir alətdir: onlar məktəb, rayon və bütün ölkə üzrə ümumi mənzərəyə toplanır. Gəlin özümüzdən başlayaq — və hər kəs gündə ən azı bir yaşıl addım atdıqda Azərbaycanın necə dəyişdiyini göstərək.",
+        tasks_title: "Ekoloji tapşırıqlar",
+        tasks_subtitle: "Tapşırıqları yerinə yetirin, sikkələr qazanın və Azərbaycanın ekologiyasını yaxşılaşdırın",
+        show_tasks: "Tapşırıqları göstər",
+        hide_tasks: "Tapşırıqları gizlət",
+        filter_all: "Bütün tapşırıqlar",
+        filter_waste: "Tullantılar",
+        filter_transport: "Nəqliyyat",
+        filter_water: "Su",
+        filter_energy: "Enerji",
+        filter_nature: "Təbiət",
+        complete_task: "Yerinə yetir",
+        task_completed: "Yerinə yetirildi",
+        stats_title: "Sizin statistikanız",
+        stats_subtitle: "Ekologiyaya hansı töhfəni verdiyinizə baxın",
+        completed_tasks: "Yerinə yetirilmiş tapşırıqlar",
+        trees_saved: "Xilas edilmiş ağaclar",
+        water_saved: "Qorunmuş su (l)",
+        co2_reduced: "Azaldılmış CO₂ (kq)",
+        leaderboard_title: "Eko hərəkatın liderləri",
+        leaderboard_subtitle: "Azərbaycanı daha yaşıl edən ilk 10 iştirakçı",
+        eco_stats_title: "Ekoloji statistika: dünya və Azərbaycan",
+        eco_stats_subtitle: "Əsas göstəricilərin müqayisəsi və təkmilləşdirmə potensialı",
+        indicator: "Göstərici",
+        world: "Dünya",
+        azerbaijan: "Azərbaycan",
+        comment: "Şərh",
+        co2_per_capita: "Adambaşına CO₂ emissiyası, ton/il",
+        co2_comment: "azaltmaq vacibdir",
+        recycling_rate: "Təkrar emal üçün tullantıların payı",
+        recycling_comment: "artım potensialı",
+        awareness: "Təkrar emal haqqında bilən şəhərlilər",
+        awareness_comment: "maarifləndirmə işi lazımdır",
+        students_eco: "Eko-aksiyalarda məktəblilər",
+        students_comment: "YaşılAddım bunu artıracaq",
+        public_transport: "İctimai nəqliyyatdan istifadə",
+        transport_comment: "ekologiyaya üstünlük",
+        sorting_households: "Tullantıları çeşidləyən ailələr",
+        sorting_comment: "inkişaf etdirmək vacibdir",
+        students_awareness: "Məktəblilərin ekologiya haqqında məlumatlılığı",
+        cleanup_readiness: "Subbotniklərdə iştirak etməyə hazırlıq",
+        battery_knowledge: "Batareyaları hara təhvil verəcəyini bilirlər",
+        reusable_bags: "Çoxməqsədli çantalardan istifadə edirlər",
+        eco_participation: "Eko-təşəbbüsdə iştirak etdilər",
+        regular_sorting: "Müntəzəm tullantıları çeşidləyirlər",
+        map_title: "Azərbaycanın ekoloji xəritəsi",
+        map_subtitle: "Qırmızı zonalar — kritik çirklənmə, yaşıl zonalar — əlverişli ekologiya",
+        tips_title: "Ekologiya üzrə məsləhətlər və çirklənmə səbəbləri",
+        tips_subtitle: "Nə mühiti çirkləndirir, bunu necə düzəltmək olar və şəxsən sizdən nə ilə başlamaq olar",
+        waste_problem: "Zibil və zibilxanalar",
+        waste_cause: "Səbəb: birdəfəlik plastik, çeşidləmənin olmaması, zibilin qeyri-qanuni yerlərdə atılması.",
+        waste_solution: "Həll: ayrı-ayrı toplama, ikinci xammalın təhvil verilməsi, YaşılAddım xəritəsi vasitəsilə şikayətlər, konteynerlərin quraşdırılması.",
+        transport_problem: "Nəqliyyat emissiyaları",
+        transport_cause: "Səbəb: çoxlu şəxsi avtomobillər, tıxaclar, köhnə mühərriklər.",
+        transport_solution: "Həll: ictimai nəqliyyat, səfərlərin birləşdirilməsi, piyada və velosiped gəzintiləri, velosiped yollarının inkişafı.",
+        water_problem: "Suyun çirklənməsi",
+        water_cause: "Səbəb: məişət və sənaye tullantılarının axıdılması, çimərliklərdə zibil, təmizlənməmiş çirkab suları.",
+        water_solution: "Həll: təmizləyici qurğular, müəssisələrə nəzarət, sahillərdə subbotnik, çimərliklərdə plastikə qadağa.",
+        consumption_problem: "Qeyri-rasional istehlak",
+        consumption_cause: "Səbəb: artıq işıq, su, lazımsız alışlar, tez dəyişən texnika və geyim.",
+        consumption_solution: "Həll: eko-vərdişlər, resurslardan qənaət, işlənmiş alış, atmaq əvəzinə təmir, 'az, amma yaxşı' mədəniyyəti.",
+        simple_steps: "Hər kəs üçün sadə addımlar:",
+        step: "Addım",
+        benefit: "Bu nə verir",
+        platform_help: "YaşılAddım necə kömək edir",
+        step1: "Kağız və plastiki çeşidləmək",
+        benefit1: "Zibilxanalarda daha az zibil",
+        help1: "Təhvil məntəqələrini göstərir, töhfəni hesablayır",
+        step2: "Həftədə 1-2 dəfə piyada getmək",
+        benefit2: "Daha az CO₂, daha çox sağlamlıq",
+        help2: "Eko-səfərləri qeyd edir, xal verir",
+        step3: "Birdəfəlik paketlərdən imtina",
+        benefit3: "Təbiətdə plastikın azalması",
+        help3: "Xatırladır, statistikanı göstərir",
+        step4: "Təmizliklərdə iştirak etmək",
+        benefit4: "Daha təmiz mühit, başqaları üçün nümunə",
+        help4: "Tapşırıqlar verir, rayonların reytinqi",
+        step5: "Zibilxanalar haqqında məlumat vermək",
+        benefit5: "Problemləri xidmətlər görür",
+        help5: "Şikayət xəritəsi və işləmə statusu",
+        step6: "Ekologiya haqqında danışmaq",
+        benefit6: "Daha çox insan qoşulur",
+        help6: "Məktəblər üçün materiallar, oyunlar, kvest",
+        quote: "«Biz Yer kürəsini əcdadlarımızdan miras almamışıq, onu uşaqlarımızdan borc almışıq»",
+        footer_text: "YaşılAddım · Azərbaycan Respublikası Ekologiya və Təbii Sərvətlər Nazirliyi üçün tədris prototipi",
+        exchange_title: "Sikkə mübadilə si",
+        exchange_rate: "Məzənnə: 10,000 sikkə = 1 AZN",
+        exchange_note: "Mübadilə üçün minimum məbləğ: 10,000 sikkə",
+        your_coins: "Sizin sikkələriniz:",
+        you_get: "Siz alacaqsınız:",
+        confirm_exchange: "Mübadilə təsdiq et",
+        exchange_success: "Mübadilə uğurla tamamlandı!",
+        not_enough_coins: "Mübadilə üçün kifayət qədər sikkə yoxdur (minimum 10,000)"
+      },
+      en: {
+        hero_title: "YaşılAddım — every step for a green Azerbaijan",
+        hero_subtitle: "A unified digital platform that turns ecology into clear steps for schoolchildren and residents",
+        cta_button: "Start my eco journey",
+        coins_balance: "Coin Balance",
+        exchange: "Exchange",
+        education_title: "Environmental Education",
+        education_subtitle: "Learn how your actions affect Azerbaijan's nature",
+        caspian_title: "Caspian Sea",
+        caspian_text: "The Caspian is the world's largest lake. Oil and plastic pollution threatens the unique ecosystem and sturgeon fish.",
+        mountains_title: "Caucasus Mountains",
+        mountains_text: "Caucasus mountain forests produce oxygen and protect from erosion. Logging and fires destroy this system.",
+        baku_title: "Baku Ecology",
+        baku_text: "The capital faces air pollution from transport and industry. Green zones and clean transport are the solution.",
+        recycling_title: "Waste Recycling",
+        recycling_text: "Azerbaijan is developing a separate collection system. Every ton of recycled plastic saves nature.",
+        footprint_title: "Personal ecological footprint",
+        footprint_subtitle: "Enter your habits — learn how you help nature and what can be improved",
+        footprint_good: "✅ Excellent result! You care about nature. Keep it up!",
+        footprint_medium: "⚠️ Good result, but there's room for growth. Try walking more often and sorting waste.",
+        footprint_bad: "🔴 Your footprint is above average. We recommend using public transport and refusing single-use plastic.",
+        transport_label: "Transport to school/work",
+        transport_walk: "Walking",
+        transport_bike: "Bicycle",
+        transport_public: "Bus / metro",
+        transport_car: "Personal car",
+        bottles_label: "Plastic bottles per day",
+        meat_label: "Meals with meat per day",
+        recycling_label: "Do you recycle waste?",
+        recycling_no: "Not yet",
+        recycling_sometimes: "Sometimes",
+        recycling_yes: "Yes, regularly",
+        calculate_button: "Calculate my footprint",
+        your_footprint: "Your ecological footprint:",
+        co2_per_day: "CO₂ per day:",
+        plastic_per_month: "Plastic per month:",
+        start_with_yourself_title: "Let's start with ourselves",
+        start_with_yourself_text: "Big changes start with small steps: one turned off lamp, one unburned pile of leaves, one walk on foot, one complaint about a dump, one class that collected paper.",
+        start_with_yourself_mission: "YaşılAddım is created as a tool that shows your efforts are not lost: they add up to the overall picture for the school, district and the whole country. Let's start with ourselves — and show how Azerbaijan changes when everyone takes at least one green step a day.",
+        tasks_title: "Ecological Tasks",
+        tasks_subtitle: "Complete tasks, earn coins and improve Azerbaijan's ecology",
+        show_tasks: "Show tasks",
+        hide_tasks: "Hide tasks",
+        filter_all: "All tasks",
+        filter_waste: "Waste",
+        filter_transport: "Transport",
+        filter_water: "Water",
+        filter_energy: "Energy",
+        filter_nature: "Nature",
+        complete_task: "Complete",
+        task_completed: "Completed",
+        stats_title: "Your Statistics",
+        stats_subtitle: "See what contribution you have already made to ecology",
+        completed_tasks: "Completed tasks",
+        trees_saved: "Trees saved",
+        water_saved: "Water saved (l)",
+        co2_reduced: "CO₂ reduced (kg)",
+        leaderboard_title: "Eco Movement Leaders",
+        leaderboard_subtitle: "Top 10 participants making Azerbaijan greener",
+        eco_stats_title: "Environmental statistics: world and Azerbaijan",
+        eco_stats_subtitle: "Comparison of key indicators and potential for improvement",
+        indicator: "Indicator",
+        world: "World",
+        azerbaijan: "Azerbaijan",
+        comment: "Comment",
+        co2_per_capita: "CO₂ emissions per capita, t/year",
+        co2_comment: "important to reduce",
+        recycling_rate: "Share of waste for recycling",
+        recycling_comment: "growth potential",
+        awareness: "Citizens aware of recycling",
+        awareness_comment: "education needed",
+        students_eco: "Students in eco-actions",
+        students_comment: "YaşılAddım will increase this",
+        public_transport: "Public transport use",
+        transport_comment: "plus for ecology",
+        sorting_households: "Households sorting waste",
+        sorting_comment: "important to develop",
+        students_awareness: "Student awareness of ecology",
+        cleanup_readiness: "Willingness to participate in cleanups",
+        battery_knowledge: "Know where to recycle batteries",
+        reusable_bags: "Use reusable bags",
+        eco_participation: "Participated in eco-initiative",
+        regular_sorting: "Regularly sort waste",
+        map_title: "Ecological map of Azerbaijan",
+        map_subtitle: "Red zones — critical pollution, green zones — favorable ecology",
+        tips_title: "Ecology tips and pollution causes",
+        tips_subtitle: "What pollutes the environment, how to fix it and where to start personally",
+        waste_problem: "Garbage and landfills",
+        waste_cause: "Cause: single-use plastic, lack of sorting, illegal dumping.",
+        waste_solution: "Solution: separate collection, recycling, complaints via YaşılAddım map, container installation.",
+        transport_problem: "Transport emissions",
+        transport_cause: "Cause: many personal cars, traffic jams, old engines.",
+        transport_solution: "Solution: public transport, trip combining, walking and cycling, bike lane development.",
+        water_problem: "Water pollution",
+        water_cause: "Cause: household and industrial discharge, beach litter, untreated wastewater.",
+        water_solution: "Solution: treatment facilities, enterprise control, beach cleanups, beach plastic ban.",
+        consumption_problem: "Irrational consumption",
+        consumption_cause: "Cause: excess light, water, unnecessary purchases, quickly replaced appliances and clothes.",
+        consumption_solution: "Solution: eco-habits, resource saving, buying used, repair instead of disposal, 'less but better' culture.",
+        simple_steps: "Simple steps for everyone:",
+        step: "Step",
+        benefit: "What it gives",
+        platform_help: "How YaşılAddım helps",
+        step1: "Sort paper and plastic",
+        benefit1: "Less waste in landfills",
+        help1: "Shows collection points, counts contribution",
+        step2: "Walk 1-2 times a week",
+        benefit2: "Less CO₂, more health",
+        help2: "Records eco-trips, gives points",
+        step3: "Refuse disposable bags",
+        benefit3: "Reduction of plastic in nature",
+        help3: "Reminds, shows statistics",
+        step4: "Participate in cleanups",
+        benefit4: "Cleaner environment, example for others",
+        help4: "Gives tasks, district rating",
+        step5: "Report landfills",
+        benefit5: "Services see problems",
+        help5: "Complaint map and processing status",
+        step6: "Talk about ecology",
+        benefit6: "More people join",
+        help6: "Materials, games, quests for schools",
+        quote: "«We have not inherited the Earth from our ancestors, we have borrowed it from our children»",
+        footer_text: "YaşılAddım · educational prototype platform for the Ministry of Ecology and Natural Resources of the Republic of Azerbaijan",
+        exchange_title: "Coin Exchange",
+        exchange_rate: "Exchange rate: 10,000 coins = 1 AZN",
+        exchange_note: "Minimum amount for exchange: 10,000 coins",
+        your_coins: "Your coins:",
+        you_get: "You will get:",
+        confirm_exchange: "Confirm exchange",
+        exchange_success: "Exchange completed successfully!",
+        not_enough_coins: "Not enough coins to exchange (minimum 10,000)"
+      }
+    };
+
+    // -------- ЗАДАЧИ --------
+    const tasksData = {
+      ru: [
+        // ОТХОДЫ
+        { id: 1, category: "waste", title: "Сдать макулатуру", description: "Соберите и сдайте 5 кг бумаги в пункт приёма", coins: 50, trees: 0.5, water: 25, co2: 2 },
+        { id: 2, category: "waste", title: "Сортировать мусор неделю", description: "Разделяйте пластик, бумагу и стекло 7 дней подряд", coins: 100, trees: 1, water: 50, co2: 5 },
+        { id: 3, category: "waste", title: "Отказаться от пластиковых пакетов", description: "Используйте многоразовую сумку 10 раз", coins: 75, trees: 0.8, water: 40, co2: 3 },
+        { id: 4, category: "waste", title: "Сдать батарейки", description: "Соберите и сдайте 10 использованных батареек", coins: 60, trees: 0.6, water: 30, co2: 2.5 },
+        { id: 5, category: "waste", title: "Убрать мусор в парке", description: "Соберите мусор на территории 100 м²", coins: 120, trees: 1.2, water: 60, co2: 6 },
+        
+        // ТРАНСПОРТ
+        { id: 11, category: "transport", title: "Неделя без авто", description: "Используйте общественный транспорт или ходите пешком 7 дней", coins: 150, trees: 1.5, water: 0, co2: 15 },
+        { id: 12, category: "transport", title: "Велопрогулка 10 км", description: "Проедьте 10 км на велосипеде вместо автомобиля", coins: 100, trees: 1, water: 0, co2: 10 },
+        
+        // ВОДА
+        { id: 19, category: "water", title: "Экономить воду при чистке зубов", description: "Закрывайте кран во время чистки зубов 2 недели", coins: 40, trees: 0, water: 100, co2: 1 },
+        { id: 20, category: "water", title: "Душ вместо ванны", description: "Принимайте душ вместо ванны 10 дней", coins: 80, trees: 0, water: 200, co2: 2 },
+        
+        // ЭНЕРГИЯ
+        { id: 27, category: "energy", title: "Выключать свет", description: "Выключайте свет, выходя из комнаты, 2 недели", coins: 50, trees: 0.5, water: 0, co2: 5 },
+        { id: 28, category: "energy", title: "Отключать приборы от сети", description: "Отключайте зарядки и приборы в режиме ожидания неделю", coins: 60, trees: 0.6, water: 0, co2: 6 },
+        
+        // ПРИРОДА
+        { id: 35, category: "nature", title: "Посадить дерево", description: "Посадите дерево в своём районе", coins: 200, trees: 5, water: 0, co2: 20 },
+        { id: 36, category: "nature", title: "Создать кормушку для птиц", description: "Сделайте и установите кормушку", coins: 80, trees: 0.5, water: 0, co2: 2 }
+      ],
+      az: [
+        // TULLANTILАР
+        { id: 1, category: "waste", title: "Kağız təhvil vermək", description: "5 kq kağız toplayın və qəbul məntəqəsinə təhvil verin", coins: 50, trees: 0.5, water: 25, co2: 2 },
+        { id: 2, category: "waste", title: "Bir həftə zibil çeşidləmək", description: "7 gün ardıcıl plastik, kağız və şüşəni ayırın", coins: 100, trees: 1, water: 50, co2: 5 },
+        { id: 3, category: "waste", title: "Plastik torbalardan imtina", description: "10 dəfə çoxməqsədli çanta istifadə edin", coins: 75, trees: 0.8, water: 40, co2: 3 },
+        { id: 4, category: "waste", title: "Batareyaları təhvil vermək", description: "10 istifadə olunmuş batareya toplayın və təhvil verin", coins: 60, trees: 0.6, water: 30, co2: 2.5 },
+        { id: 5, category: "waste", title: "Parkda zibil yığmaq", description: "100 m² ərazidə zibil toplayın", coins: 120, trees: 1.2, water: 60, co2: 6 },
+        
+        // NƏQLIYYAT
+        { id: 11, category: "transport", title: "Avtomobilsiz həftə", description: "7 gün ictimai nəqliyyat istifadə edin və ya piyada gedin", coins: 150, trees: 1.5, water: 0, co2: 15 },
+        { id: 12, category: "transport", title: "10 km velosiped gəzintisi", description: "Avtomobil əvəzinə 10 km velosipedlə gedin", coins: 100, trees: 1, water: 0, co2: 10 },
+        
+        // SU
+        { id: 19, category: "water", title: "Diş fırçalayarkən suya qənaət", description: "2 həftə diş fırçalayarkən kranı bağlayın", coins: 40, trees: 0, water: 100, co2: 1 },
+        { id: 20, category: "water", title: "Vanna əvəzinə duş", description: "10 gün vanna əvəzinə duş qəbul edin", coins: 80, trees: 0, water: 200, co2: 2 },
+        
+        // ENERJİ
+        { id: 27, category: "energy", title: "İşığı söndürmək", description: "2 həftə otaqdan çıxarkən işığı söndürün", coins: 50, trees: 0.5, water: 0, co2: 5 },
+        { id: 28, category: "energy", title: "Cihazları şəbəkədən ayırmaq", description: "Bir həftə gözləmə rejimində olan cihazları ayırın", coins: 60, trees: 0.6, water: 0, co2: 6 },
+        
+        // TƏBİƏT
+        { id: 35, category: "nature", title: "Ağac əkmək", description: "Öz rayonunuzda ağac əkin", coins: 200, trees: 5, water: 0, co2: 20 },
+        { id: 36, category: "nature", title: "Quşlar üçün yemlik düzəltmək", description: "Yemlik düzəldib quraşdırın", coins: 80, trees: 0.5, water: 0, co2: 2 }
+      ],
+      en: [
+        // WASTE
+        { id: 1, category: "waste", title: "Recycle paper", description: "Collect and recycle 5 kg of paper", coins: 50, trees: 0.5, water: 25, co2: 2 },
+        { id: 2, category: "waste", title: "Sort waste for a week", description: "Separate plastic, paper and glass for 7 days", coins: 100, trees: 1, water: 50, co2: 5 },
+        { id: 3, category: "waste", title: "Refuse plastic bags", description: "Use a reusable bag 10 times", coins: 75, trees: 0.8, water: 40, co2: 3 },
+        { id: 4, category: "waste", title: "Recycle batteries", description: "Collect and recycle 10 used batteries", coins: 60, trees: 0.6, water: 30, co2: 2.5 },
+        { id: 5, category: "waste", title: "Clean up park", description: "Collect trash in a 100 m² area", coins: 120, trees: 1.2, water: 60, co2: 6 },
+        
+        // TRANSPORT
+        { id: 11, category: "transport", title: "Week without car", description: "Use public transport or walk for 7 days", coins: 150, trees: 1.5, water: 0, co2: 15 },
+        { id: 12, category: "transport", title: "10 km bike ride", description: "Ride 10 km by bike instead of car", coins: 100, trees: 1, water: 0, co2: 10 },
+        
+        // WATER
+        { id: 19, category: "water", title: "Save water while brushing", description: "Turn off tap while brushing teeth for 2 weeks", coins: 40, trees: 0, water: 100, co2: 1 },
+        { id: 20, category: "water", title: "Shower instead of bath", description: "Take shower instead of bath for 10 days", coins: 80, trees: 0, water: 200, co2: 2 },
+        
+        // ENERGY
+        { id: 27, category: "energy", title: "Turn off lights", description: "Turn off lights when leaving room for 2 weeks", coins: 50, trees: 0.5, water: 0, co2: 5 },
+        { id: 28, category: "energy", title: "Unplug devices", description: "Unplug chargers and standby devices for a week", coins: 60, trees: 0.6, water: 0, co2: 6 },
+        
+        // NATURE
+        { id: 35, category: "nature", title: "Plant a tree", description: "Plant a tree in your neighborhood", coins: 200, trees: 5, water: 0, co2: 20 },
+        { id: 36, category: "nature", title: "Make bird feeder", description: "Make and install bird feeder", coins: 80, trees: 0.5, water: 0, co2: 2 }
+      ]
+    };
+
+    // -------- СОСТОЯНИЕ ПРИЛОЖЕНИЯ --------
+    let currentLang = 'ru';
+    let coinBalance = 0;
+    let completedTasksCount = 0;
+    let totalTrees = 0;
+    let totalWater = 0;
+    let totalCO2 = 0;
+    let completedTaskIds = new Set();
+    let currentFilter = 'all';
+
+    // -------- ФУНКЦИИ ПЕРЕВОДОВ --------
+    function switchLanguage(lang) {
+      currentLang = lang;
+      
+      document.querySelectorAll('[data-translate]').forEach(el => {
+        const key = el.getAttribute('data-translate');
+        if (translations[lang][key]) {
+          if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+            el.placeholder = translations[lang][key];
+          } else {
+            el.textContent = translations[lang][key];
+          }
+        }
+      });
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        if (btn.getAttribute('data-lang') === lang) {
+          btn.classList.add('bg-[#22c55e]', 'text-white');
+          btn.classList.remove('text-[#064e3b]');
+        } else {
+          btn.classList.remove('bg-[#22c55e]', 'text-white');
+          btn.classList.add('text-[#064e3b]');
+        }
+      });
+
+      renderTasks();
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const lang = btn.getAttribute('data-lang');
+        switchLanguage(lang);
+      });
+    });
+
+    // -------- ФУНКЦИИ ЗАДАЧ --------
+    function renderTasks() {
+      const tasksList = document.getElementById('tasksList');
+      if (!tasksList) return;
+
+      const tasks = tasksData[currentLang];
+      const filteredTasks = currentFilter === 'all' 
+        ? tasks 
+        : tasks.filter(t => t.category === currentFilter);
+
+      tasksList.innerHTML = '';
+
+      filteredTasks.forEach(task => {
+        const isCompleted = completedTaskIds.has(task.id);
+        
+        const card = document.createElement('article');
+        card.className = `rounded-2xl p-4 flex flex-col gap-3 shadow-sm transition-all ${
+          isCompleted 
+            ? 'bg-[#d1fae5] border-2 border-[#10b981]' 
+            : 'bg-white hover:shadow-md'
+        }`;
+
+        const header = document.createElement('div');
+        header.className = 'flex items-start justify-between gap-2';
+
+        const titleDiv = document.createElement('div');
+        titleDiv.className = 'flex-1';
+
+        const title = document.createElement('h3');
+        title.className = 'text-sm font-bold text-[#064e3b]';
+        title.textContent = task.title;
+
+        const desc = document.createElement('p');
+        desc.className = 'text-xs text-[#047857] mt-1';
+        desc.textContent = task.description;
+
+        titleDiv.appendChild(title);
+        titleDiv.appendChild(desc);
+
+        const coinBadge = document.createElement('div');
+        coinBadge.className = 'flex items-center gap-1 px-2 py-1 rounded-xl bg-gradient-to-r from-[#fbbf24] to-[#f59e0b] shadow-sm';
+        coinBadge.innerHTML = `<span class="text-sm">🪙</span><span class="text-xs font-bold text-white">${task.coins}</span>`;
+
+        header.appendChild(titleDiv);
+        header.appendChild(coinBadge);
+
+        const stats = document.createElement('div');
+        stats.className = 'flex flex-wrap gap-2 text-[10px] text-[#047857]';
+        if (task.trees > 0) stats.innerHTML += `<span>🌳 +${task.trees}</span>`;
+        if (task.water > 0) stats.innerHTML += `<span>💧 +${task.water}л</span>`;
+        if (task.co2 > 0) stats.innerHTML += `<span>🌍 -${task.co2}кг CO₂</span>`;
+
+        const button = document.createElement('button');
+        button.className = `w-full focus-ring px-4 py-2 rounded-2xl text-sm font-semibold transition-all ${
+          isCompleted
+            ? 'bg-[#10b981] text-white cursor-default'
+            : 'bg-[#22c55e] text-white hover:bg-[#16a34a]'
+        }`;
+        button.textContent = isCompleted 
+          ? translations[currentLang].task_completed 
+          : translations[currentLang].complete_task;
+        button.disabled = isCompleted;
+
+        if (!isCompleted) {
+          button.addEventListener('click', () => completeTask(task));
+        }
+
+        card.appendChild(header);
+        card.appendChild(stats);
+        card.appendChild(button);
+
+        tasksList.appendChild(card);
+      });
+    }
+
+    function completeTask(task) {
+      completedTaskIds.add(task.id);
+      coinBalance += task.coins;
+      completedTasksCount++;
+      totalTrees += task.trees;
+      totalWater += task.water;
+      totalCO2 += task.co2;
+
+      updateStats();
+      renderTasks();
+
+      const coinBalanceEl = document.getElementById('coinBalance');
+      if (coinBalanceEl) {
+        coinBalanceEl.classList.add('coin-pulse');
+        setTimeout(() => coinBalanceEl.classList.remove('coin-pulse'), 500);
+      }
+
+      showNotification(`+${task.coins} 🪙`);
+    }
+
+    function updateStats() {
+      const coinBalanceEl = document.getElementById('coinBalance');
+      const completedTasksEl = document.getElementById('completedTasks');
+      const treesSavedEl = document.getElementById('treesSaved');
+      const waterSavedEl = document.getElementById('waterSaved');
+      const co2ReducedEl = document.getElementById('co2Reduced');
+
+      if (coinBalanceEl) coinBalanceEl.textContent = coinBalance.toLocaleString();
+      if (completedTasksEl) completedTasksEl.textContent = completedTasksCount;
+      if (treesSavedEl) treesSavedEl.textContent = totalTrees.toFixed(1);
+      if (waterSavedEl) waterSavedEl.textContent = totalWater.toFixed(0);
+      if (co2ReducedEl) co2ReducedEl.textContent = totalCO2.toFixed(1);
+    }
+
+    function showNotification(message) {
+      const notification = document.createElement('div');
+      notification.className = 'fixed top-4 right-4 bg-[#10b981] text-white px-6 py-3 rounded-2xl shadow-lg z-50 animate-bounce';
+      notification.textContent = message;
+      document.body.appendChild(notification);
+      setTimeout(() => notification.remove(), 3000);
+    }
+
+    // -------- ФИЛЬТРЫ ЗАДАЧ --------
+    document.querySelectorAll('.task-filter-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        currentFilter = btn.getAttribute('data-category');
+        
+        document.querySelectorAll('.task-filter-btn').forEach(b => {
+          b.classList.remove('bg-[#22c55e]', 'text-white', 'active');
+          b.classList.add('bg-[#e0f2f1]', 'text-[#064e3b]');
+        });
+        
+        btn.classList.add('bg-[#22c55e]', 'text-white', 'active');
+        btn.classList.remove('bg-[#e0f2f1]', 'text-[#064e3b]');
+        
+        renderTasks();
+      });
+    });
+
+    // -------- ОБМЕН МОНЕТ --------
+    const exchangeModal = document.getElementById('exchangeModal');
+    const exchangeCoinsBtn = document.getElementById('exchangeCoinsBtn');
+    const closeModal = document.getElementById('closeModal');
+    const confirmExchange = document.getElementById('confirmExchange');
+    const exchangeMessage = document.getElementById('exchangeMessage');
+
+    if (exchangeCoinsBtn) {
+      exchangeCoinsBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const modalCoinBalance = document.getElementById('modalCoinBalance');
+        const exchangeAmount = document.getElementById('exchangeAmount');
+        
+        if (modalCoinBalance) modalCoinBalance.textContent = `${coinBalance.toLocaleString()} 🪙`;
+        if (exchangeAmount) {
+          const azn = (coinBalance / 10000).toFixed(2);
+          exchangeAmount.textContent = `${azn} AZN`;
+        }
+        
+        if (exchangeModal) exchangeModal.classList.remove('hidden');
+      });
+    }
+
+    if (closeModal) {
+      closeModal.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (exchangeModal) exchangeModal.classList.add('hidden');
+        if (exchangeMessage) exchangeMessage.textContent = '';
+      });
+    }
+
+    if (confirmExchange) {
+      confirmExchange.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        if (coinBalance < 10000) {
+          if (exchangeMessage) {
+            exchangeMessage.textContent = translations[currentLang].not_enough_coins;
+            exchangeMessage.className = 'text-xs text-center text-[#dc2626]';
+          }
+          return;
+        }
+
+        const azn = (coinBalance / 10000).toFixed(2);
+        coinBalance = coinBalance % 10000;
+        updateStats();
+
+        if (exchangeMessage) {
+          exchangeMessage.textContent = `${translations[currentLang].exchange_success} ${azn} AZN`;
+          exchangeMessage.className = 'text-xs text-center text-[#10b981]';
+        }
+
+        setTimeout(() => {
+          if (exchangeModal) exchangeModal.classList.add('hidden');
+          if (exchangeMessage) exchangeMessage.textContent = '';
+        }, 2000);
+      });
+    }
+
+    // -------- КАЛЬКУЛЯТОР ЭКОЛОГИЧЕСКОГО СЛЕДА --------
+    const calculateBtn = document.getElementById('calculateFootprint');
+    if (calculateBtn) {
+      calculateBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        const transport = document.getElementById('transport').value;
+        const bottles = parseInt(document.getElementById('bottles').value) || 0;
+        const meat = parseInt(document.getElementById('meat').value) || 0;
+        const recycling = document.getElementById('recycling').value;
+
+        // Расчёт CO₂ (кг в день)
+        let co2 = 0;
+        switch(transport) {
+          case 'walk': co2 += 0; break;
+          case 'bike': co2 += 0; break;
+          case 'public': co2 += 1.5; break;
+          case 'car': co2 += 4.5; break;
+        }
+        co2 += bottles * 0.08;
+        co2 += meat * 2.5;
+        
+        if (recycling === 'yes') co2 -= 0.5;
+        else if (recycling === 'sometimes') co2 -= 0.2;
+
+        // Расчёт пластика (кг в месяц)
+        const plastic = bottles * 0.03 * 30;
+
+        // Показать результат
+        const resultDiv = document.getElementById('footprintResult');
+        const dailyCO2El = document.getElementById('dailyCO2');
+        const monthlyPlasticEl = document.getElementById('monthlyPlastic');
+        const adviceEl = document.getElementById('footprintAdvice');
+
+        if (dailyCO2El) dailyCO2El.textContent = `${co2.toFixed(1)} кг`;
+        if (monthlyPlasticEl) monthlyPlasticEl.textContent = `${plastic.toFixed(1)} кг`;
+
+        // Совет
+        let advice = '';
+        if (co2 < 3) {
+          advice = translations[currentLang].footprint_good;
+        } else if (co2 < 6) {
+          advice = translations[currentLang].footprint_medium;
+        } else {
+          advice = translations[currentLang].footprint_bad;
+        }
+
+        if (adviceEl) adviceEl.textContent = advice;
+        if (resultDiv) resultDiv.classList.remove('hidden');
+      });
+    }
+
+    // -------- РАСКРЫТИЕ/СКРЫТИЕ ЗАДАЧ --------
+    const toggleTasksBtn = document.getElementById('toggleTasksBtn');
+    const tasksContainer = document.getElementById('tasksContainer');
+    const toggleTasksIcon = document.getElementById('toggleTasksIcon');
+    let tasksVisible = false;
+
+    if (toggleTasksBtn && tasksContainer) {
+      toggleTasksBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        tasksVisible = !tasksVisible;
+        
+        if (tasksVisible) {
+          tasksContainer.classList.remove('hidden');
+          tasksContainer.classList.add('flex');
+          toggleTasksIcon.style.transform = 'rotate(180deg)';
+          const btnText = toggleTasksBtn.querySelector('span');
+          if (btnText) btnText.textContent = translations[currentLang].hide_tasks;
+        } else {
+          tasksContainer.classList.add('hidden');
+          tasksContainer.classList.remove('flex');
+          toggleTasksIcon.style.transform = 'rotate(0deg)';
+          const btnText = toggleTasksBtn.querySelector('span');
+          if (btnText) btnText.textContent = translations[currentLang].show_tasks;
+        }
+      });
+    }
+
+    // -------- ИНИЦИАЛИЗАЦИЯ --------
+    renderTasks();
+    updateStats();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a5c0374801f370a',t:'MTc2NDM1NTQzMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
